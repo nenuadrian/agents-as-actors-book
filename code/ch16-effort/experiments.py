@@ -15,11 +15,14 @@ def always(name):
 
 
 def exploring(policy, epsilon, seed):
+    """Wraps a deterministic policy, logging the chance of the option it returns."""
     rng = random.Random(seed)
     def behave(obs, allowed):
-        if rng.random() < epsilon:
-            return rng.choice(allowed), {"p": epsilon / len(allowed)}
-        return policy(obs, allowed)
+        explore = rng.random() < epsilon
+        preferred, scores = policy(obs, allowed)
+        choice = rng.choice(allowed) if explore else preferred
+        chance = epsilon / len(allowed) + (1 - epsilon) * (choice == preferred)
+        return choice, {**scores, "p": chance}
     return behave
 
 

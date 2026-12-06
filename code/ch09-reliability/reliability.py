@@ -95,10 +95,10 @@ def persistent_judged(p: float, k: int, delta: float, rho: float, phi: float = 0
     return p * (1 - phi) + fresh * judged(p, k - 1, delta, phi)
 
 
-def rho_from_retries(p: float, delta: float, phi: float, f2: float) -> float:
-    """Solves for rho from f2, the share of second attempts that are wrong."""
-    flagged_right, flagged_wrong = p * phi, (1 - p) * delta
-    return (flagged_right + flagged_wrong) * (f2 - (1 - p)) / (flagged_wrong * p)
+def rho_from_retries(p: float, f2: float) -> float:
+    """Solves f2 = rho + (1 - rho)(1 - p) for rho, where f2 is the share of second attempts that are
+    wrong after a wrong first attempt."""
+    return (f2 - (1 - p)) / p
 
 
 def ladder(p: float, rho: float, j: int) -> float:

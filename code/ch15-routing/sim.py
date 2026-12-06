@@ -106,10 +106,16 @@ if __name__ == "__main__":
     xs = [context(rng) for _ in range(20000)]
     print("  oracle picks small", sum(1 for x in xs if mu(x, "small", W) > mu(x, "main", W)) / len(xs))
     print("  mean cost main/small", statistics.fmean(mean_cost(x, 'main') for x in xs), statistics.fmean(mean_cost(x, 'small') for x in xs))
+    # the mean loss of an arm drawn uniformly at random against the best arm, which exploration costs per draw
+    gap = statistics.fmean(max(mu(x, a, W) for a in ARMS) - statistics.fmean(mu(x, a, W) for a in ARMS) for x in xs)
+    print(f"  mean loss of a uniform arm {gap:.4f}, times epsilon 0.1 {0.1 * gap:.4f}")
     for mode, eps in [("learned", 0.0), ("learned", 0.05), ("learned", 0.1), ("static", 0.1), ("static", 0.0), ("main", 0.0)]:
         rs = [online(5000, W, eps, 0.5, s, mode) for s in range(5)]
         print(f"online {mode:7s} eps {eps}: regret {statistics.fmean(r[0] for r in rs):8.1f}  reward/step {statistics.fmean(r[1] for r in rs):.4f}  cost/step {statistics.fmean(r[2] for r in rs):.3f}")
     rs = [online(20000, W, 0.1, 0.5, s, "learned") for s in range(3)]
     print("learned eps .1 T=20000 regret", statistics.fmean(r[0] for r in rs))
+    explored = statistics.fmean(r[0] for r in rs)
     rs = [online(20000, W, 0.0, 0.5, s, "learned") for s in range(3)]
-    print("learned eps 0 T=20000 regret", statistics.fmean(r[0] for r in rs))
+    greedy = statistics.fmean(r[0] for r in rs)
+    print("learned eps 0 T=20000 regret", greedy)
+    print(f"regret that exploration adds per request {(explored - greedy) / 20000:.4f}")

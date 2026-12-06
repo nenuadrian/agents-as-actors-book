@@ -9,7 +9,7 @@ from typing import Any
 from kernel import Actor, ActorRef, ActorSystem
 from vtime import now, run
 
-Q, DELTA, PHI = 0.6, 0.9, 0.05  # drafter success, verifier detection, verifier false rejection
+P_DRAFT, DELTA, PHI = 0.6, 0.9, 0.05  # drafter success, verifier detection, verifier false alarm
 
 
 @dataclass(frozen=True)
@@ -49,7 +49,7 @@ class Drafter(Actor):
 
     async def receive(self, message: Draft) -> None:
         await asyncio.sleep(2.0)
-        p_wrong = 0.8 if self.repeat and self.wrong_before else 1 - Q
+        p_wrong = 0.8 if self.repeat and self.wrong_before else 1 - P_DRAFT
         wrong = self.rng.random() < p_wrong
         self.wrong_before = wrong
         text = "if user is None: return user.name" if wrong else "if user is None: return None"
@@ -135,10 +135,11 @@ async def measure(rounds: int, verify: bool, repeat: bool = False, seeds: int = 
 
 
 def predicted(rounds: int) -> dict:
-    """The closed form of the property in the chapter, for independent rounds."""
-    r = Q * PHI + (1 - Q) * DELTA
-    total = sum(r ** i for i in range(rounds))
-    return {"correct": Q * (1 - PHI) * total, "wrong": (1 - Q) * (1 - DELTA) * total, "escalated": r ** rounds}
+    """The closed form of the property in the chapter, for independent rounds, with k + 1 = rounds."""
+    p = P_DRAFT
+    q = p * PHI + (1 - p) * DELTA  # the chance that a round ends in a rejection
+    total = sum(q ** i for i in range(rounds))
+    return {"correct": p * (1 - PHI) * total, "wrong": (1 - p) * (1 - DELTA) * total, "escalated": q ** rounds}
 
 
 async def main() -> None:

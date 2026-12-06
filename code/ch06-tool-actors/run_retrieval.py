@@ -42,9 +42,12 @@ async def main() -> None:
                  for line in outcome.content.splitlines()]
         return f"{time.monotonic() - start:.1f}s {name}, is_error={outcome.is_error}\n" + "\n".join(lines)
 
-    for answer in asyncio.as_completed([call("search", {"query": "none"}),
-                                        call("read_file", {"path": "auth.py"}),
-                                        call("search", {"query": "session cookie"})]):
+    # The tasks start in list order, so the search for "none" reaches the search tool first. Handing the coroutines
+    # to as_completed would start them in the order of a set, which can differ from run to run.
+    tasks = [asyncio.create_task(call("search", {"query": "none"})),
+             asyncio.create_task(call("read_file", {"path": "auth.py"})),
+             asyncio.create_task(call("search", {"query": "session cookie"}))]
+    for answer in asyncio.as_completed(tasks):
         print(await answer)
     await system.shutdown()
 

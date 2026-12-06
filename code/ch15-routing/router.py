@@ -67,9 +67,8 @@ def features(request: ModelRequest) -> list[float]:
 
 
 def route_key(request: ModelRequest) -> str:
-    """Names the step of a request, so that a retried step keeps the key."""
-    turns = sum(1 for entry in request.transcript if entry["role"] == "assistant")
-    return f"{request.task}/{request.agent}/{turns}"
+    """Names the step of a request by the journal step, which a retried step keeps."""
+    return f"{request.task}/{request.agent}/{request.step}"
 
 
 class LinearArm:
@@ -138,6 +137,16 @@ class BudgetPacer:
         self.weight = min(high, max(low, self.weight * math.exp(step)))
 
 
+@dataclass(frozen=True)
+
+
+class Baseline:
+    """An off-policy estimate of the static rule, with the weight on cost it was made at."""
+
+    value: float
+    weight: float
+
+
 class LearnedRouter(Actor):
     """Routes a request to the arm with the best optimistic reward net of cost."""
 
@@ -145,11 +154,12 @@ class LearnedRouter(Actor):
                  pacer: BudgetPacer, *, rule: Callable[[ModelRequest], str],
                  fallback: str, pinned: dict[str, str] | None = None,
                  alpha: float = 0.5, epsilon: float = 0.1, explore_per_task: int = 3,
-                 floor: float = -math.inf, seed: int = 0):
+                 baseline: Baseline | None = None, margin: float = 0.3,
+                 seed: int = 0):
         self.arms, self.prices, self.pacer = arms, prices, pacer
         self.rule, self.fallback, self.pinned = rule, fallback, pinned or {}
-        self.alpha, self.epsilon = alpha, epsilon
-        self.explore_per_task, self.floor, self.seed = explore_per_task, floor, seed
+        self.alpha, self.epsilon, self.explore_per_task = alpha, epsilon, explore_per_task
+        self.baseline, self.margin, self.seed = baseline, margin, seed
 
     def _choose(self, request: ModelRequest) -> RouteRecord:
         x, allowed = features(request), self._allowed(request)
@@ -180,7 +190,8 @@ class LearnedRouter(Actor):
         self.failures: Counter[str] = Counter()
         self.retry_at: dict[str, float] = {}
         self.random = random.Random(self.seed)
-        self.version, self.mode, self.recent = 0, "learned", None
+        self.version, self.mode = 0, "learned"
+        self.recent = self.baseline.value if self.baseline else None
 
     async def receive(self, message: Any) -> Any:
         if isinstance(message, Complete):
@@ -201,7 +212,7 @@ class LearnedRouter(Actor):
         model.update(record.context, quality=quality, cost=record.cost)
         self.version += 1
         self.ctx.publish("route_outcome", record.key, **asdict(record))
-        self._guard(quality - self.pacer.weight * record.cost)
+        self._guard(record)
 
     def _allowed(self, request: ModelRequest) -> list[str]:
         now = time.monotonic()
@@ -236,12 +247,15 @@ class LearnedRouter(Actor):
         if reply is not None and not reply.done():
             reply.set_result(result)
 
-    def _guard(self, reward: float) -> None:
-        last = self.recent
-        self.recent = reward if last is None else 0.98 * last + 0.02 * reward
-        if self.mode == "learned" and self.recent < self.floor:
+    def _guard(self, record: RouteRecord) -> None:
+        if self.baseline is None:
+            return
+        reward = record.quality - self.baseline.weight * record.cost
+        self.recent = 0.98 * self.recent + 0.02 * reward
+        floor = self.baseline.value - self.margin * abs(self.baseline.value)
+        if self.mode == "learned" and self.recent < floor:
             self.mode = "static"
-            self.ctx.publish("route_guard", f"{self.recent:.3f} < {self.floor:.3f}")
+            self.ctx.publish("route_guard", f"{self.recent:.3f} < {floor:.3f}")
 
 
 @dataclass

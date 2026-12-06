@@ -278,7 +278,7 @@ class AgentSession(Actor):
         self.in_flight = "model"
         request = ModelRequest(agent=self.spec.name, system=self.spec.system_prompt, transcript=list(self.transcript),
                                tools=self.spec.tool_specs + [sub.spec for sub in self.spec.subagents.values()],
-                               task=self.task_id)
+                               task=self.task_id, step=self.step)
         self.ctx.publish("model_call", f"step {self.step}", task=self.task_id, agent=self.spec.name, step=self.step)
         self.ctx.pipe(self.spec.model.ask(Complete(request), timeout=self.spec.step_timeout), ("model", self.step))
 

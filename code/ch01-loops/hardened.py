@@ -25,7 +25,8 @@ async def call_model(model, transcript: list, tools: list, attempts: int = 5,
         except (RateLimited, TimeoutError) as error:
             asked = getattr(error, "retry_after", 0.0)
             wait = max(asked, backoff * 2 ** attempt)
-            await asyncio.sleep(wait * random.uniform(1.0, 1.5))
+            if attempt + 1 < attempts:
+                await asyncio.sleep(wait * random.uniform(1.0, 1.5))
     raise RuntimeError(f"the model failed {attempts} times in a row")
 
 

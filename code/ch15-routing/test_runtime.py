@@ -58,7 +58,8 @@ async def test_learned():
     outs = kinds(rt, "route_outcome")
     print(" routes", len(routes), [(e.data["key"], e.data["arm"], round(e.data["propensity"], 2)) for e in routes[:8]])
     print(" outcomes", len(outs), [(e.data["key"], e.data["arm"], round(e.data["quality"], 2), round(e.data["cost"], 3)) for e in outs[:8]])
-    print(" all keys have outcome:", {e.data["key"] for e in routes} == {e.data["key"] for e in outs})
+    print(" all keys have outcome:", {e.data["key"] for e in routes} == {e.data["key"] for e in outs},
+          "superseded", len(kinds(rt, "route_superseded")))
     router = rt.system.find("/models/router")._cell.actor
     print(" version", router.version, "weight", round(router.pacer.weight, 3), "open", len(router.open))
     await rt.stop()
@@ -78,7 +79,7 @@ async def test_fallback():
 
 
 async def test_guard():
-    rt = await start({"floor": 0.95})
+    rt = await start({"baseline": R.Baseline(1.0, 1.0), "margin": 0.05})
     t = await rt.submit("Fix the missing null check in auth.py")
     ev = await rt.wait(t, 20)
     await asyncio.sleep(0.05)

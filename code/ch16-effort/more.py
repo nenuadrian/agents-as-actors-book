@@ -65,3 +65,8 @@ n = len(d)
 print("corr", round(st.correlation(a, b),3), "paired se", round(st.stdev(d)/math.sqrt(n),4), "unpaired se", round(math.sqrt(st.variance(a)/n + st.variance(b)/n),4),
       "sd a", round(st.stdev(a),3), "sd b", round(st.stdev(b),3), "sd d", round(st.stdev(d),3))
 print("n paired", round(((1.96+0.84)*st.stdev(d)/0.05)**2), "n per arm unpaired", round((1.96+0.84)**2*(st.variance(a)+st.variance(b))/0.05**2))
+q100 = fit_q(logs, LAM, sweeps=100)
+loops = sum(state_key(a[0]) == state_key(b[0]) for _, tr in logs for a, b in zip(tr, tr[1:]))
+print("transitions back to the same coarse state", loops, "of", sum(len(tr) - 1 for _, tr in logs),
+      "largest change between 30 and 100 sweeps", f"{max(abs(q[k] - q100[k]) for k in q):.1e}")
+print("returns per choice and state at sd 0.7", round(2 * ((1.96 + 0.84) * 0.7 / 0.05) ** 2))

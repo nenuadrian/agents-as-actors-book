@@ -55,6 +55,8 @@ class ModelRequest:
     ``transcript`` is provider-neutral. Its entries are ``{"role": "user", "text": ...}``,
     ``{"role": "assistant", "text": ..., "tool_calls": [...], "raw": ..., "provider": ...}`` and
     ``{"role": "tool", "results": [{"id": ..., "content": ..., "is_error": ...}]}``.
+    ``step`` is the number of model replies the session has journaled. A restarted session sends the number
+    again when it repeats a request, and compaction leaves it unchanged.
     """
 
     agent: str
@@ -64,6 +66,7 @@ class ModelRequest:
     max_tokens: int | None = None
     task: str = ""
     stream: bool = True
+    step: int = 0
 
 
 class ModelError(Exception):

@@ -23,15 +23,17 @@ def overload() -> None:
     alone = run(Scenario(tickets=1, web=(1, 1)))
     latency = statistics.mean(f - d for (*_, d, f, _) in run(Scenario(queue="fifo", limit=32)).gate.log)
     print(f"one ticket alone: {minutes(alone.finished['TICKET-1'][0])}, mean call {latency:.1f} s, 16 slots")
-    print(f"{'policy':<26}{'done':>5}{'last done':>11}{'median':>11}{'wasted calls':>21}")
+    print(f"{'policy':<26}{'done':>5}{'last done':>11}{'median done':>13}{'median':>11}{'wasted calls':>19}")
     for name, s in [("unbounded queue", Scenario(queue="fifo", shed_expired=False)),
                     ("unbounded, expired shed", Scenario(queue="fifo")),
                     ("bounded queue of 32", Scenario(queue="fifo", limit=32)),
                     ("token bucket at the door", Scenario(queue="fifo", limit=32, admission=(0.18, 10)))]:
         d = summary(r := run(s))
+        ends = [f[0] for f in r.finished.values() if f[1] == "done"]  # from the start of the backfill
         last = minutes(d["makespan_min"] * 60) if d["done"] else "-"
-        median = minutes(d["median_min"] * 60) if d["done"] else "-"
-        print(f"{name:<26}{d['done']:>5}{last:>11}{median:>11}{d['wasted']:>9,} of {d['completed']:>6,}")
+        middle = minutes(statistics.median(ends)) if d["done"] else "-"
+        median = minutes(d["median_min"] * 60) if d["done"] else "-"  # from the start of the session
+        print(f"{name:<26}{d['done']:>5}{last:>11}{middle:>13}{median:>11}{d['wasted']:>9,} of {d['completed']:>6,}")
 
 
 def priority() -> None:
