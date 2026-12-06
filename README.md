@@ -1,6 +1,6 @@
 # Agents as Actors
 
-[![Run notebook checks](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/notebooks.yml/badge.svg?branch=main)](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/notebooks.yml) [![Build and deploy website](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/deploy-site.yml/badge.svg?branch=main)](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/deploy-site.yml) [![Test the runtime](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/runtime.yml/badge.svg?branch=main)](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/runtime.yml)
+[![Run notebook checks](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/notebooks.yml/badge.svg?branch=main)](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/notebooks.yml) [![Build and deploy website](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/deploy-site.yml/badge.svg?branch=main)](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/deploy-site.yml) [![Test the runtime](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/runtime.yml/badge.svg?branch=main)](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/runtime.yml) [![Run the chapter code](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/code.yml/badge.svg?branch=main)](https://github.com/nenuadrian/agents-as-actors-book/actions/workflows/code.yml)
 
 Building reliable AI agent runtimes with supervision, durable state, and message passing.
 
@@ -19,6 +19,15 @@ pip install -e ".[dev]"
 agents-as-actors console
 ```
 
+## Code for the chapters
+
+[`code/`](code) holds the programs behind the listings and terminal boxes of the book, a folder per chapter, and [`code/run_all.py`](code/run_all.py) runs them and reports the programs that fail. The [README in the folder](code/README.md) lists the programs and the packages they need.
+
+```sh
+pip install -e "runtime[otel]"
+python code/run_all.py --jobs 4
+```
+
 
 ## Chapter notebooks
 
@@ -26,25 +35,25 @@ Open a notebook in this repository or launch it in Google Colab.
 
 | # | Chapter | Google Colab | Status |
 | ---: | --- | --- | --- |
-| 1 | [From Agent Loops to Agent Runtimes](notebooks/chapter-01.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-01.ipynb) | WIP |
-| 2 | [The Actor Model for Agent Engineers](notebooks/chapter-02.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-02.ipynb) | WIP |
-| 3 | [Mapping Agents onto Actors](notebooks/chapter-03.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-03.ipynb) | WIP |
-| 4 | [Message Protocols and State Ownership](notebooks/chapter-04.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-04.ipynb) | WIP |
-| 5 | [Model Actors and Asynchronous Inference](notebooks/chapter-05.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-05.ipynb) | - |
-| 6 | [Tool Actors and Capability Boundaries](notebooks/chapter-06.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-06.ipynb) | - |
-| 7 | [Memory and Context as Actor State](notebooks/chapter-07.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-07.ipynb) | - |
-| 8 | [Supervision and Failure Recovery](notebooks/chapter-08.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-08.ipynb) | WIP |
-| 9 | [The Reliability Mathematics of Supervised Agents](notebooks/chapter-09.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-09.ipynb) | WIP |
-| 10 | [Durable Actors and Event Sourcing](notebooks/chapter-10.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-10.ipynb) | - |
-| 11 | [Side Effects Under Supervision](notebooks/chapter-11.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-11.ipynb) | WIP |
-| 12 | [Mailboxes, Backpressure, and Resource Governance](notebooks/chapter-12.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-12.ipynb) | - |
-| 13 | [Clustering, Sharding, and Virtual Actors](notebooks/chapter-13.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-13.ipynb) | - |
-| 14 | [Coordination Protocols Inside and Between Agents](notebooks/chapter-14.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-14.ipynb) | - |
-| 15 | [Learned Routing](notebooks/chapter-15.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-15.ipynb) | - |
-| 16 | [Adaptive Reasoning Effort](notebooks/chapter-16.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-16.ipynb) | - |
-| 17 | [Tracing and Diagnosing Message-Driven Agents](notebooks/chapter-17.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-17.ipynb) | - |
-| 18 | [Security, Isolation, and Governance](notebooks/chapter-18.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-18.ipynb) | - |
-| 19 | [Testing and Benchmarking Agent Runtimes](notebooks/chapter-19.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-19.ipynb) | - |
+| 1 | [Agents as Distributed Systems](notebooks/chapter-01.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-01.ipynb) | Draft |
+| 2 | [The Actor Model for Agent Engineers](notebooks/chapter-02.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-02.ipynb) | Draft |
+| 3 | [Mapping Agents onto Actors](notebooks/chapter-03.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-03.ipynb) | Draft |
+| 4 | [Message Protocols and State Ownership](notebooks/chapter-04.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-04.ipynb) | Draft |
+| 5 | [Model Actors and Asynchronous Inference](notebooks/chapter-05.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-05.ipynb) | Draft |
+| 6 | [Tool Actors and Capability Boundaries](notebooks/chapter-06.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-06.ipynb) | Draft |
+| 7 | [Memory and Context as Actor State](notebooks/chapter-07.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-07.ipynb) | Draft |
+| 8 | [Supervision and Failure Recovery](notebooks/chapter-08.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-08.ipynb) | Draft |
+| 9 | [The Reliability Mathematics of Supervised Agents](notebooks/chapter-09.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-09.ipynb) | Draft |
+| 10 | [Durable Actors and Event Sourcing](notebooks/chapter-10.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-10.ipynb) | Draft |
+| 11 | [Side Effects Under Supervision](notebooks/chapter-11.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-11.ipynb) | Draft |
+| 12 | [Mailboxes, Backpressure, and Resource Governance](notebooks/chapter-12.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-12.ipynb) | Draft |
+| 13 | [Clustering, Sharding, and Virtual Actors](notebooks/chapter-13.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-13.ipynb) | Draft |
+| 14 | [Coordination Protocols Inside and Between Agents](notebooks/chapter-14.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-14.ipynb) | Draft |
+| 15 | [Learned Routing](notebooks/chapter-15.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-15.ipynb) | Draft |
+| 16 | [Adaptive Reasoning Effort](notebooks/chapter-16.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-16.ipynb) | Draft |
+| 17 | [Tracing and Diagnosing Message-Driven Agents](notebooks/chapter-17.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-17.ipynb) | Draft |
+| 18 | [Security, Isolation, and Governance](notebooks/chapter-18.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-18.ipynb) | Draft |
+| 19 | [Testing and Benchmarking Agent Runtimes](notebooks/chapter-19.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nenuadrian/agents-as-actors-book/blob/main/notebooks/chapter-19.ipynb) | Draft |
 
 ## Run the notebooks locally
 

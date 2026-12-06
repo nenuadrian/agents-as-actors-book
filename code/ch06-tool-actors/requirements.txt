@@ -1,0 +1,5 @@
+# Chapter 6 uses version 1.14.1 of the MCP Python SDK, which speaks the 2025-06-18 revision with an initialize
+# handshake. The runtime needs mcp 2 or later, so run this folder in a separate environment. Pydantic 2.12
+# removed a function that mcp 1.14.1 imports, hence the second pin.
+mcp==1.14.1
+pydantic==2.11.9

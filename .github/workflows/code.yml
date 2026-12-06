@@ -1,0 +1,58 @@
+name: Run the chapter code
+
+on:
+  push:
+    paths:
+      - "code/**"
+      - "runtime/src/**"
+      - ".github/workflows/code.yml"
+  pull_request:
+    paths:
+      - "code/**"
+      - "runtime/src/**"
+      - ".github/workflows/code.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Chapter programs (Python 3.11)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install the runtime with the OpenTelemetry SDK
+        run: python -m pip install -e "runtime[otel]"
+
+      - name: Run the programs of all chapters but Chapter 6
+        run: python code/run_all.py --exclude 06 --jobs 4
+
+      - name: Run the programs of Chapter 6 on version 1.14.1 of the MCP SDK
+        run: |
+          python -m venv "$RUNNER_TEMP/mcp1"
+          "$RUNNER_TEMP/mcp1/bin/python" -m pip install -r code/ch06-tool-actors/requirements.txt
+          "$RUNNER_TEMP/mcp1/bin/python" code/run_all.py 06 --jobs 4
+
+  cpp:
+    name: Scheduler sidebar (C++20)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Build and run the scheduler programs
+        working-directory: code/ch12-scheduler
+        run: |
+          g++ -std=c++20 -O2 -pthread actor_clean.cpp -o actor_clean
+          g++ -std=c++20 -O2 -pthread actor_noflag.cpp -o actor_noflag
+          test "$(./actor_clean | tail -1)" = "100000"
+          ./actor_noflag
