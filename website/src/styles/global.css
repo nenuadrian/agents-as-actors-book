@@ -7,11 +7,96 @@
   --rule: #dfe4e8;
   --accent: #5a3ea6;        /* a deep purple, near the model actors' color on the runtime map */
   --accent-dark: #47308a;
+  --on-accent: #ffffff;     /* text and marks on an accent fill */
+  --on-fill: #ffffff;       /* marks on the other saturated fills */
   --button-shade: rgb(23 27 31 / 0.18);   /* a flat shade on a button's right and bottom edges */
+  --shadow-soft: rgb(23 27 31 / 0.14);
+  /* The rules, surfaces and signal colors of the runtime map, named here so that the dark theme can restate them. */
+  --line-strong: #aeb5be;
+  --line-lens: #aab4be;
+  --line-card: #9aa6b1;
+  --line-mid: #7d8892;
+  --line-dark: #4d5862;
+  --line-soft: #c9d2da;
+  --wire: #e3e8ec;
+  --surface-1: #f8f9fb;
+  --surface-2: #eef1f4;
+  --dim: #8a949e;
+  --time: #9aa4ad;
+  --faint: #6b737b;
+  --last: #4b555e;
+  --chapter-number: #7d8790;
+  --green: #2f7d4f;
+  --green-soft: #f1f8f3;
+  --red: #b3261e;
+  --red-soft: #fbeceb;
+  --amber: #b26a00;
+  --amber-text: #9a5c00;
+  --amber-tool: #a86b00;
+  --amber-call: #8a5a00;
+  --amber-soft: #fff4e0;
+  --amber-ink: #7a4a00;
+  --gold: #c99700;
+  --gold-bright: #e2b007;
+  --gold-glow: rgb(242 194 48 / 0.85);
+  --violet: #6b4fbb;
+  --accent-held: #b3a3e0;
+  --accent-done: #c9b8f0;
+  --teal: #13808a;
+  --video-edge: #000;
   --site-width: min(1400px, calc(100% - 48px));   /* one width for each row, the demo's */
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+/* The dark theme, set on the root element by the button in the header. Saturated colors turn lighter so that they
+   read on a dark page, and the marks drawn on top of them turn dark. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14171a;
+  --paper-soft: #1d2227;
+  --ink: #e6e9ec;
+  --muted: #a2acb5;
+  --rule: #2e353c;
+  --accent: #b6a1f5;
+  --accent-dark: #cdbefa;
+  --on-accent: #14171a;
+  --on-fill: #14171a;
+  --button-shade: rgb(0 0 0 / 0.55);
+  --shadow-soft: rgb(0 0 0 / 0.5);
+  --line-strong: #4b545d;
+  --line-lens: #56606a;
+  --line-card: #56606a;
+  --line-mid: #6c7781;
+  --line-dark: #97a2ac;
+  --line-soft: #3a434b;
+  --wire: #2a3138;
+  --surface-1: #1a1f24;
+  --surface-2: #242b31;
+  --dim: #8f9aa4;
+  --time: #77828c;
+  --faint: #98a2ab;
+  --last: #a7b0b9;
+  --chapter-number: #7f8a94;
+  --green: #6cc48e;
+  --green-soft: #16261d;
+  --red: #f0867c;
+  --red-soft: #33191a;
+  --amber: #e2a244;
+  --amber-text: #e9ad55;
+  --amber-tool: #e2a244;
+  --amber-call: #e0aa5a;
+  --amber-soft: #3a2b10;
+  --amber-ink: #f3c880;
+  --gold: #e2b007;
+  --gold-bright: #e2b007;
+  --gold-glow: rgb(242 194 48 / 0.6);
+  --violet: #a993f5;
+  --accent-held: #5f4c96;
+  --accent-done: #5f4c96;
+  --teal: #5cc4cd;
+  --video-edge: #2e353c;
 }
 
 * { box-sizing: border-box; }
@@ -49,6 +134,14 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .site-header nav a:hover { color: var(--accent); }
 .nav-github { display: grid; width: 34px; height: 34px; place-items: center; }
 .nav-github svg { width: 19px; height: 19px; fill: currentColor; }
+/* The theme button shows a moon on the light page and a sun on the dark one. */
+.theme-toggle { display: grid; width: 34px; height: 34px; place-items: center; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; transition: color 130ms ease; }
+.theme-toggle:hover { color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.theme-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .theme-sun, :root[data-theme="dark"] .theme-toggle .theme-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .theme-sun { display: block; }
+:root[data-theme="dark"] .wordmark-mark { filter: invert(1); }   /* the logo is drawn in the ink color */
 
 .hero { width: var(--site-width); margin: 48px auto 60px; }
 .section-label, .part-number { margin: 0 0 12px; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
@@ -64,7 +157,7 @@ h1 { margin-bottom: 12px; font-size: clamp(2.8rem, 5vw, 4.1rem); line-height: 1;
 .subtitle { margin-bottom: 17px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.28; letter-spacing: -0.025em; }
 .hero-copy > p:not(.subtitle):not(.hero-authors) { color: var(--muted); font-size: 0.94rem; }
 .hero-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
-.primary-link { display: inline-flex; min-height: 40px; align-items: center; gap: 10px; padding: 0 14px; background: var(--accent); color: #fff; font-size: 0.82rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.primary-link { display: inline-flex; min-height: 40px; align-items: center; gap: 10px; padding: 0 14px; background: var(--accent); color: var(--on-accent); font-size: 0.82rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
 .primary-link:hover { background: var(--accent-dark); }
 /* The standalone buttons carry a shade on their right and bottom edges, which they press into while held down. */
 .primary-link, .rt-badge { box-shadow: 3px 3px 0 var(--button-shade); transition: box-shadow 90ms ease, transform 90ms ease; }
@@ -83,7 +176,7 @@ h1 { margin-bottom: 12px; font-size: clamp(2.8rem, 5vw, 4.1rem); line-height: 1;
 .part-intro > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 0.82rem; }
 .chapter-list { margin: 0; padding: 0; list-style: none; }
 .chapter-list li { display: grid; grid-template-columns: 32px minmax(0, 1fr) 80px; gap: 12px; align-items: baseline; padding: 7px 0; }
-.chapter-number { color: #7d8790; font-size: 0.74rem; font-variant-numeric: tabular-nums; }
+.chapter-number { color: var(--chapter-number); font-size: 0.74rem; font-variant-numeric: tabular-nums; }
 .chapter-title { font-size: 0.88rem; line-height: 1.45; }
 .chapter-list li { scroll-margin-top: 96px; }   /* clear of the sticky header when the demo links to a chapter */
 .chapter-list a { color: var(--muted); font-size: 0.72rem; text-align: right; text-decoration: none; white-space: nowrap; }
@@ -133,8 +226,8 @@ h1 { margin-bottom: 12px; font-size: clamp(2.8rem, 5vw, 4.1rem); line-height: 1;
   .site-header nav { gap: 8px; }
   .site-header nav a { font-size: 0.7rem; }
   .site-header nav > a:nth-child(-n+2), .site-header nav .nav-authors { display: none; }
-  .nav-github { width: 24px; height: 28px; }
-  .nav-github svg { width: 17px; height: 17px; }
+  .nav-github, .theme-toggle { width: 24px; height: 28px; }
+  .nav-github svg, .theme-toggle svg { width: 17px; height: 17px; }
   .hero { margin-block: 22px 36px; }
   h1 { font-size: clamp(2.5rem, 11vw, 3.2rem); }
   .chapters-section { padding-block: 42px; }

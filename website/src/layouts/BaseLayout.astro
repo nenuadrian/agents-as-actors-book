@@ -20,8 +20,45 @@ const {
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <title>{title}</title>
+    <!-- Sets the theme before the page paints, from the reader's earlier choice or else from the system setting. -->
+    <script is:inline>
+      (function () {
+        var choice = null;
+        try { choice = localStorage.getItem('theme'); } catch (error) {}
+        var dark = choice ? choice === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#14171a' : '#ffffff');
+      })();
+    </script>
   </head>
   <body>
     <slot />
+    <!-- The theme button in the header switches the theme and remembers the choice. Until the reader has chosen, the
+         page follows the system setting as it changes. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var button = document.querySelector('[data-theme-toggle]');
+        var system = window.matchMedia('(prefers-color-scheme: dark)');
+        function show(theme) {
+          root.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#14171a' : '#ffffff');
+          if (button) button.setAttribute('aria-pressed', String(theme === 'dark'));
+        }
+        show(root.dataset.theme === 'dark' ? 'dark' : 'light');
+        if (button) {
+          button.addEventListener('click', function () {
+            var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('theme', next); } catch (error) {}
+            show(next);
+          });
+        }
+        system.addEventListener('change', function (event) {
+          var choice = null;
+          try { choice = localStorage.getItem('theme'); } catch (error) {}
+          if (!choice) show(event.matches ? 'dark' : 'light');
+        });
+      })();
+    </script>
   </body>
 </html>

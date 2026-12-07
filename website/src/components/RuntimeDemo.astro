@@ -2445,18 +2445,18 @@
   .rt-intro .rt-code { margin-top: 22px; text-align: center; }
   .rt-badge { display: inline-flex; align-items: stretch; border: 1px solid var(--accent); font-size: 0.8rem; font-weight: 650;
     line-height: 1; text-decoration: none; }
-  .rt-badge-mark { display: inline-flex; align-items: center; gap: 7px; padding: 9px 11px; background: var(--accent); color: #fff; }
+  .rt-badge-mark { display: inline-flex; align-items: center; gap: 7px; padding: 9px 11px; background: var(--accent); color: var(--on-accent); }
   .rt-badge-mark svg { width: 15px; height: 15px; fill: currentColor; }
   .rt-badge-label { display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; background: var(--paper); color: var(--accent); }
   .rt-badge:hover .rt-badge-mark { background: var(--accent-dark); }
   .rt-badge:hover .rt-badge-label { color: var(--accent-dark); }
-  .rt-video-frame { padding: 10px; border: 1px solid #000; background: #000; }
+  .rt-video-frame { padding: 10px; border: 1px solid var(--video-edge); background: #000; }
   .rt-video { display: block; width: 100%; height: auto; background: #000; }
   /* The buttons and the counters share one ruled rectangle, half each. The box draws its top and left edges and each
      cell draws a right and bottom border, which browsers keep a whole pixel wide at any width. Reset's right border and
      the counters' left border are thicker and meet in a heavier seam down the middle, which is where the two halves
      split apart first on narrower screens. */
-  .rt-controls { --rt-line: #aeb5be; --rt-seam: 2px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 16px; border-top: 1px solid var(--rt-line); border-left: 1px solid var(--rt-line); }
+  .rt-controls { --rt-line: var(--line-strong); --rt-seam: 2px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 16px; border-top: 1px solid var(--rt-line); border-left: 1px solid var(--rt-line); }
   /* Three actions over the three speeds, with Reset beside both rows, and 1px gaps over the rule color as dividers. */
   .rt-buttons { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1.15fr) auto; }
   .rt-buttons, .rt-stats, .rt-speed { gap: 0; }
@@ -2465,12 +2465,12 @@
   .rt-speed { display: grid; grid-column: 1 / span 3; grid-row: 2; grid-template-columns: subgrid; }
   .rt-btn, .rt-speed button { min-height: 46px; padding: 6px 12px; border-top: 0; border-left: 0; border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 600; line-height: 1.25; cursor: pointer; }
   .rt-btn:hover, .rt-speed button:hover { background: var(--paper-soft); color: var(--accent); }
-  .rt-primary { background: var(--accent); color: #fff; }
-  .rt-primary:hover { background: var(--accent-dark); color: #fff; }
+  .rt-primary { background: var(--accent); color: var(--on-accent); }
+  .rt-primary:hover { background: var(--accent-dark); color: var(--on-accent); }
   .rt-btn:disabled { background: var(--paper); color: var(--muted); cursor: default; }
-  .rt-btn[aria-pressed="true"] { background: #fff4e0; color: #7a4a00; }
-  .rt-btn[aria-pressed="true"]::before { content: "● "; color: #b26a00; }
-  .rt-speed button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .rt-btn[aria-pressed="true"] { background: var(--amber-soft); color: var(--amber-ink); }
+  .rt-btn[aria-pressed="true"]::before { content: "● "; color: var(--amber); }
+  .rt-speed button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   .rt-btn:focus-visible, .rt-speed button:focus-visible, .rt-feed:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   /* Three counters over two, each label above its number, both centered. */
   .rt-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; border-left: var(--rt-seam) solid var(--rt-line); }
@@ -2494,30 +2494,30 @@
 
   .rt-kernel { fill: none; stroke: var(--ink); stroke-width: 1.6; }
   .rt-kernel-label { fill: var(--ink); font-size: 14px; font-weight: 700; }
-  .rt-col { fill: #f8f9fb; stroke: #7d8892; stroke-width: 1; transition: stroke 160ms ease; }
-  .rt-col-inner { fill: #f1f8f3; stroke: #2f7d4f; }
-  .rt-col.rt-down { fill: #fbeceb; stroke: #b3261e; stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .rt-col { fill: var(--surface-1); stroke: var(--line-mid); stroke-width: 1; transition: stroke 160ms ease; }
+  .rt-col-inner { fill: var(--green-soft); stroke: var(--green); }
+  .rt-col.rt-down { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 5 4; }
   .rt-col.rt-busy { stroke: var(--accent); stroke-width: 1.6; }
   .rt-col-name { fill: var(--ink); font: 700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .rt-col-desc { fill: var(--muted); font-size: 10.5px; }
-  .rt-empty { fill: #8a949e; font-size: 11.5px; font-style: italic; }
-  .rt-store { fill: #eef1f4; stroke: #7d8892; stroke-width: 1; }
-  .rt-outside { fill: var(--paper); stroke: #4d5862; stroke-width: 1.1; stroke-dasharray: 5 4; }
+  .rt-empty { fill: var(--dim); font-size: 11.5px; font-style: italic; }
+  .rt-store { fill: var(--surface-2); stroke: var(--line-mid); stroke-width: 1; }
+  .rt-outside { fill: var(--paper); stroke: var(--line-dark); stroke-width: 1.1; stroke-dasharray: 5 4; }
   .rt-box-title { fill: var(--ink); font-size: 13px; font-weight: 700; }
   .rt-tag { fill: var(--muted); font-size: 10.5px; }
   .rt-line { fill: var(--ink); font-size: 11px; }
-  .rt-dim { fill: #8a949e; }
-  .rt-warn { fill: #9a5c00; font-weight: 600; }
-  .rt-ok { fill: #2f7d4f; font-weight: 600; }
-  .rt-bad { fill: #b3261e; font-weight: 600; }
+  .rt-dim { fill: var(--dim); }
+  .rt-warn { fill: var(--amber-text); font-weight: 600; }
+  .rt-ok { fill: var(--green); font-weight: 600; }
+  .rt-bad { fill: var(--red); font-weight: 600; }
   /* The wires are wide pale bands. A route warms in the color of its latest message as traffic passes, and each
      envelope draws a short trail behind it. */
-  .rt-wire { fill: none; stroke: #e3e8ec; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+  .rt-wire { fill: none; stroke: var(--wire); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
   .rt-band, .rt-tail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .rt-tail { stroke-width: 5; opacity: 0.4; }
   .rt-heat-request { stroke: var(--accent); }
-  .rt-heat-reply { stroke: #2f7d4f; }
-  .rt-heat-error { stroke: #b3261e; }
+  .rt-heat-reply { stroke: var(--green); }
+  .rt-heat-error { stroke: var(--red); }
 
   /* Tracing a box fades the rest. Its own outline turns dark, its supervisors amber, and the routes to the boxes it
      messages are drawn as marching dashes. The tour lights its boxes in yellow. */
@@ -2525,60 +2525,60 @@
   .rt-svg.rt-focus .rt-hoverable:not(.rt-lit):not(.rt-lit-self):not(.rt-lit-sup) { opacity: 0.22; }
   .rt-svg.rt-focus .rt-wires, .rt-svg.rt-focus .rt-heat { opacity: 0.4; }
   .rt-lit-self:not(:hover):not(:focus-within) > rect:first-of-type:not(.rt-down) { stroke: var(--ink); stroke-width: 2.2; }
-  .rt-lit-sup > rect:first-of-type:not(.rt-down) { stroke: #b26a00; stroke-width: 2; }
-  .rt-tour-lit > rect:first-of-type:not(.rt-down) { stroke: #c99700; stroke-width: 2.4; }
-  .rt-tour-lit { filter: drop-shadow(0 0 5px rgb(242 194 48 / 0.85)); }
+  .rt-lit-sup > rect:first-of-type:not(.rt-down) { stroke: var(--amber); stroke-width: 2; }
+  .rt-tour-lit > rect:first-of-type:not(.rt-down) { stroke: var(--gold); stroke-width: 2.4; }
+  .rt-tour-lit { filter: drop-shadow(0 0 5px var(--gold-glow)); }
   .rt-trace { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 5 5; animation: rt-march 0.8s linear infinite; }
   @keyframes rt-march { to { stroke-dashoffset: -10; } }
 
   /* The magnifier that opens a box's panel. */
   .rt-lens { cursor: zoom-in; outline: none; }
-  .rt-lens-disc { fill: #fff; stroke: #aab4be; stroke-width: 1; transition: fill 120ms ease, stroke 120ms ease; }
-  .rt-lens-glass { fill: none; stroke: #4d5862; stroke-width: 1.4; stroke-linecap: round; }
+  .rt-lens-disc { fill: var(--paper); stroke: var(--line-lens); stroke-width: 1; transition: fill 120ms ease, stroke 120ms ease; }
+  .rt-lens-glass { fill: none; stroke: var(--line-dark); stroke-width: 1.4; stroke-linecap: round; }
   .rt-lens:hover .rt-lens-disc, .rt-lens:focus-visible .rt-lens-disc, .rt-lens.rt-open .rt-lens-disc { fill: var(--accent); stroke: var(--accent); }
-  .rt-lens:hover .rt-lens-glass, .rt-lens:focus-visible .rt-lens-glass, .rt-lens.rt-open .rt-lens-glass { stroke: #fff; }
-  .rt-session-body { fill: #f1f8f3; stroke: none; }
+  .rt-lens:hover .rt-lens-glass, .rt-lens:focus-visible .rt-lens-glass, .rt-lens.rt-open .rt-lens-glass { stroke: var(--on-accent); }
+  .rt-session-body { fill: var(--green-soft); stroke: none; }
 
-  .rt-card { fill: var(--paper); stroke: #9aa6b1; stroke-width: 1.2; transition: fill 160ms ease, stroke 160ms ease; }
+  .rt-card { fill: var(--paper); stroke: var(--line-card); stroke-width: 1.2; transition: fill 160ms ease, stroke 160ms ease; }
   .rt-card.rt-busy { stroke: var(--accent); stroke-width: 1.8; }
-  .rt-card.rt-down { fill: #fbeceb; stroke: #b3261e; stroke-width: 1.8; stroke-dasharray: 4 3; }
+  .rt-card.rt-down { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.8; stroke-dasharray: 4 3; }
   .rt-crashable { cursor: pointer; outline: none; }
   .rt-crashable:hover > .rt-card:not(.rt-down), .rt-crashable:focus-visible > .rt-card:not(.rt-down),
-  .rt-crashable:hover > .rt-col:not(.rt-down), .rt-crashable:focus-visible > .rt-col:not(.rt-down) { stroke: #b3261e; stroke-width: 2; }
+  .rt-crashable:hover > .rt-col:not(.rt-down), .rt-crashable:focus-visible > .rt-col:not(.rt-down) { stroke: var(--red); stroke-width: 2; }
   .rt-name { fill: var(--ink); font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .rt-status { fill: var(--muted); font-size: 11px; }
   .rt-status-busy { fill: var(--accent); font-weight: 600; }
-  .rt-status-down { fill: #b3261e; font-weight: 600; }
-  .rt-last { fill: #4b555e; font-size: 10.5px; font-style: italic; }
-  .rt-dot-models { fill: #6b4fbb; }
-  .rt-dot-sessions { fill: #2f7d4f; }
-  .rt-dot-tools { fill: #a86b00; }
+  .rt-status-down { fill: var(--red); font-weight: 600; }
+  .rt-last { fill: var(--last); font-size: 10.5px; font-style: italic; }
+  .rt-dot-models { fill: var(--violet); }
+  .rt-dot-sessions { fill: var(--green); }
+  .rt-dot-tools { fill: var(--amber-tool); }
   .rt-eff-pure { fill: var(--muted); }
   .rt-eff-idempotent { fill: var(--accent); }
-  .rt-eff-compensable { fill: #9a5c00; font-weight: 600; }
-  .rt-eff-irreversible { fill: #b3261e; font-weight: 600; }
+  .rt-eff-compensable { fill: var(--amber-text); font-weight: 600; }
+  .rt-eff-irreversible { fill: var(--red); font-weight: 600; }
   .rt-eff-pending { fill: var(--accent); }
-  .rt-eff-unknown { fill: #9a5c00; font-weight: 600; }
-  .rt-eff-confirmed { fill: #2f7d4f; }
-  .rt-mlabel { fill: #8a949e; font-size: 9px; letter-spacing: 0.04em; }
-  .rt-mslot { fill: #fff; stroke: #c9d2da; stroke-width: 1; }
+  .rt-eff-unknown { fill: var(--amber-text); font-weight: 600; }
+  .rt-eff-confirmed { fill: var(--green); }
+  .rt-mlabel { fill: var(--dim); font-size: 9px; letter-spacing: 0.04em; }
+  .rt-mslot { fill: var(--paper); stroke: var(--line-soft); stroke-width: 1; }
   .rt-mdot { stroke: none; }
   .rt-more { fill: var(--accent); font-size: 10px; font-weight: 700; }
   .rt-bar { fill: var(--accent); }
-  .rt-bar-held { fill: #b3a3e0; }
-  .rt-badge-box { fill: #b26a00; }
-  .rt-badge-text { fill: #fff; font-size: 10px; font-weight: 700; }
-  .rt-env { stroke: #fff; stroke-width: 1.2; }
-  .rt-flap { fill: none; stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; }
+  .rt-bar-held { fill: var(--accent-held); }
+  .rt-badge-box { fill: var(--amber); }
+  .rt-badge-text { fill: var(--on-fill); font-size: 10px; font-weight: 700; }
+  .rt-env { stroke: var(--paper); stroke-width: 1.2; }
+  .rt-flap { fill: none; stroke: var(--on-fill); stroke-width: 1.3; stroke-linejoin: round; }
   .rt-env-request { fill: var(--accent); }
-  .rt-env-reply { fill: #2f7d4f; }
-  .rt-env-error { fill: #b3261e; }
-  .rt-env-step { fill: #9aa6b1; }
-  .rt-ghost { fill: none; stroke: #8a949e; stroke-width: 1.5; }
-  .rt-ghost-reply { stroke: #b26a00; }
-  .rt-pulse { fill: #7d8892; }
-  .rt-pulse-up { fill: #b26a00; }
-  .rt-supline { stroke: #b26a00; stroke-width: 2; stroke-dasharray: 6 4; }
+  .rt-env-reply { fill: var(--green); }
+  .rt-env-error { fill: var(--red); }
+  .rt-env-step { fill: var(--line-card); }
+  .rt-ghost { fill: none; stroke: var(--dim); stroke-width: 1.5; }
+  .rt-ghost-reply { stroke: var(--amber); }
+  .rt-pulse { fill: var(--line-mid); }
+  .rt-pulse-up { fill: var(--amber); }
+  .rt-supline { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 4; }
 
   /* A box's panel, beside the box inside the diagram. */
   .rt-inspector { position: absolute; z-index: 2; width: min(330px, calc(100% - 16px)); max-height: calc(100% - 16px); overflow-y: auto; box-sizing: border-box;
@@ -2604,20 +2604,20 @@
   /* The guided tour lives in a card in the bottom right corner of the window, opened from a button in the same place.
      It moves to the left corner when it would cover a box the step lights. */
   .rt-launch, .rt-tour { position: fixed; right: 24px; bottom: 24px; z-index: 30; }
-  .rt-launch { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px 0 12px; border: 0; background: var(--accent); color: #fff;
+  .rt-launch { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px 0 12px; border: 0; background: var(--accent); color: var(--on-accent);
     font: inherit; font-size: 0.86rem; font-weight: 650; cursor: pointer; box-shadow: 3px 3px 0 var(--button-shade); }
   .rt-launch svg { width: 20px; height: 20px; }
-  .rt-launch circle { fill: none; stroke: #fff; stroke-width: 1.5; }
-  .rt-launch path { fill: #fff; }
+  .rt-launch circle { fill: none; stroke: var(--on-accent); stroke-width: 1.5; }
+  .rt-launch path { fill: var(--on-accent); }
   .rt-launch:hover { background: var(--accent-dark); }
   .rt-launch:active { box-shadow: 1px 1px 0 var(--button-shade); transform: translate(2px, 2px); }
   .rt-launch[hidden], .rt-tour[hidden] { display: none; }
   .rt-tour { width: min(370px, calc(100vw - 32px)); max-height: calc(100svh - 120px); overflow-y: auto; box-sizing: border-box; padding: 14px 16px 16px;
-    border: 1px solid var(--ink); border-top: 4px solid #e2b007; background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--button-shade), 0 12px 32px rgb(23 27 31 / 0.14); }
+    border: 1px solid var(--ink); border-top: 4px solid var(--gold-bright); background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--button-shade), 0 12px 32px var(--shadow-soft); }
   .rt-tour.rt-tour-left { right: auto; left: 24px; }
   .rt-tour-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .rt-tour-meta { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 0.72rem; font-weight: 650; }
-  .rt-tour-paused { padding: 1px 6px; background: var(--ink); color: #fff; font-size: 0.64rem; letter-spacing: 0.02em; }
+  .rt-tour-paused { padding: 1px 6px; background: var(--ink); color: var(--paper); font-size: 0.64rem; letter-spacing: 0.02em; }
   .rt-tour-paused[hidden] { display: none; }
   .rt-tour-tools { display: flex; gap: 2px; margin: -6px -8px 0 0; }
   .rt-tour-tools button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
@@ -2626,7 +2626,7 @@
   .rt-tour-folded [data-rt="tour-min"] svg { transform: rotate(180deg); }
   .rt-tour-dots { display: flex; gap: 4px; margin: 8px 0 12px; padding: 0; list-style: none; }
   .rt-tour-dots li { flex: 1; height: 3px; background: var(--rule); }
-  .rt-tour-dots li.rt-done { background: #c9b8f0; }
+  .rt-tour-dots li.rt-done { background: var(--accent-done); }
   .rt-tour-dots li.rt-now { background: var(--accent); }
   .rt-tour-title { margin: 0; font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
   .rt-tour-waiting .rt-tour-title::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 8px 1px 0; border-radius: 50%; background: var(--accent);
@@ -2637,7 +2637,7 @@
   .rt-tour-waiting .rt-tour-chapter { display: none; }
   .rt-tour-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 16px; margin-top: 14px; }
   .rt-tour-waiting .rt-tour-actions { display: none; }
-  .rt-tour-primary { min-height: 34px; padding: 0 14px; border: 0; background: var(--accent); color: #fff; font: inherit; font-size: 0.8rem; font-weight: 650; cursor: pointer;
+  .rt-tour-primary { min-height: 34px; padding: 0 14px; border: 0; background: var(--accent); color: var(--on-accent); font: inherit; font-size: 0.8rem; font-weight: 650; cursor: pointer;
     box-shadow: 3px 3px 0 var(--button-shade); }
   .rt-tour-primary:hover { background: var(--accent-dark); }
   .rt-tour-primary:active { box-shadow: 1px 1px 0 var(--button-shade); transform: translate(2px, 2px); }
@@ -2663,22 +2663,22 @@
   .rt-feed { height: 18.5rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; line-height: 1.7; }
   .rt-feed li { overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
   .rt-feed li span + span { margin-left: 0.6em; }
-  .rt-time { display: inline-block; width: 6ch; color: #9aa4ad; }
+  .rt-time { display: inline-block; width: 6ch; color: var(--time); }
   .rt-role { display: inline-block; width: 8ch; text-align: right; font-weight: 700; }
   .rt-kind { display: inline-block; min-width: 16ch; font-weight: 700; }
-  .rt-who, .rt-path { color: #6b737b; }
-  .rt-path { color: #13808a; }
+  .rt-who, .rt-path { color: var(--faint); }
+  .rt-path { color: var(--teal); }
   .rt-note { color: var(--muted); font-style: italic; }
-  .rt-role-you .rt-role { color: #13808a; }
-  .rt-role-agent .rt-role { color: #2f7d4f; }
-  .rt-role-call .rt-role, .rt-role-call { color: #8a5a00; }
-  .rt-role-result { color: #6b737b; }
-  .rt-role-error, .rt-role-error .rt-role { color: #b3261e; }
-  .rt-role-title .rt-role { color: #6b4fbb; }
+  .rt-role-you .rt-role { color: var(--teal); }
+  .rt-role-agent .rt-role { color: var(--green); }
+  .rt-role-call .rt-role, .rt-role-call { color: var(--amber-call); }
+  .rt-role-result { color: var(--faint); }
+  .rt-role-error, .rt-role-error .rt-role { color: var(--red); }
+  .rt-role-title .rt-role { color: var(--violet); }
   .rt-role-finished .rt-role { color: var(--ink); }
-  .rt-red { color: #b3261e; }
-  .rt-amber { color: #9a5c00; }
-  .rt-green { color: #2f7d4f; }
+  .rt-red { color: var(--red); }
+  .rt-amber { color: var(--amber-text); }
+  .rt-green { color: var(--green); }
   /* The controls are the first part to change as the screen narrows. Below this width the longest button label would
      wrap beside the counters, so the two halves split at the seam and stack, buttons over counters, with the seam
      turned to run across between them. */
